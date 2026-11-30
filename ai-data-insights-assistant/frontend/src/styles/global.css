@@ -1,0 +1,485 @@
+/* =========================================================
+   global.css - "Aurora" dark theme
+   Design tokens, base elements, buttons, upload screen
+   and shared utilities
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #070b16;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --surface-solid: #0d1224;
+  --border: rgba(148, 163, 216, 0.14);
+  --border-strong: rgba(148, 163, 216, 0.30);
+  --text: #e9edf9;
+  --text-muted: #8b94ad;
+  --text-soft: #b9c1d6;
+  --primary: #6366f1;
+  --primary-bright: #818cf8;
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --rose: #fb7185;
+  --success: #34d399;
+  --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #22d3ee 100%);
+  --gradient-text: linear-gradient(90deg, #818cf8, #a78bfa, #67e8f9, #818cf8);
+  --glow: 0 0 28px rgba(99, 102, 241, 0.35);
+  --radius: 16px;
+  --font-display: 'Space Grotesk', 'Inter', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Aurora glow blobs behind everything (soft radial gradients, no filters) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(620px 420px at 12% -12%, rgba(99, 102, 241, 0.20), transparent 70%),
+    radial-gradient(760px 540px at 92% -6%, rgba(139, 92, 246, 0.15), transparent 70%),
+    radial-gradient(560px 460px at 50% 116%, rgba(34, 211, 238, 0.09), transparent 70%);
+  animation: aurora-breathe 9s ease-in-out infinite alternate;
+}
+
+/* Faint tech grid fading out towards the bottom of the viewport */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 216, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 216, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 120% 70% at 50% 0%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 120% 70% at 50% 0%, #000 25%, transparent 78%);
+}
+
+@keyframes aurora-breathe {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.45);
+  color: #ffffff;
+}
+
+/* Slim dark scrollbars everywhere */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 216, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 216, 0.38);
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ------------------------- Buttons ------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: var(--glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 38px rgba(99, 102, 241, 0.5);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-soft);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: rgba(129, 140, 248, 0.65);
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.10);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------------------- Error banner ---------------------- */
+
+.error-banner {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: rgba(251, 113, 133, 0.08);
+  border: 1px solid rgba(251, 113, 133, 0.32);
+  color: #fda4af;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* -------------------------- Cards -------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 24px 60px -32px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.empty-note {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ---------------------- Upload screen ---------------------- */
+
+.upload-screen {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 32px;
+  text-align: center;
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.hero::before {
+  content: 'CSV · CHARTS · AI EXPLANATION';
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #a5b4fc;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: rgba(99, 102, 241, 0.10);
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.18);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5.4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-top: 18px;
+}
+
+.hero .accent {
+  background: var(--gradient-text);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-slide 7s linear infinite;
+}
+
+.hero p {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ------------------------- Dropzone ------------------------- */
+
+.dropzone {
+  margin-top: 30px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  padding: 42px 24px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.dropzone svg {
+  color: var(--primary-bright);
+  filter: drop-shadow(0 0 14px rgba(99, 102, 241, 0.5));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1.4);
+}
+
+.dropzone:hover,
+.dropzone.drag-active {
+  border-color: rgba(129, 140, 248, 0.75);
+  background: rgba(99, 102, 241, 0.09);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+.dropzone:hover svg,
+.dropzone.drag-active svg {
+  transform: scale(1.08) translateY(-3px);
+}
+
+.dropzone-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 14px;
+}
+
+.dropzone-hint {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ---------------------- File preview ---------------------- */
+
+.file-preview {
+  margin-top: 20px;
+  padding: 22px;
+  text-align: left;
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.file-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file-name {
+  font-weight: 700;
+  font-size: 15px;
+  word-break: break-all;
+  color: var(--text);
+}
+
+.file-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.preview-table-wrap {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.preview-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.preview-table th,
+.preview-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(148, 163, 216, 0.10);
+  white-space: nowrap;
+  text-align: left;
+}
+
+.preview-table th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.preview-table td {
+  color: var(--text-soft);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-note {
+  padding: 8px 12px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid var(--border);
+}
+
+.file-preview-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Big call-to-action on the upload screen */
+.file-preview-actions .btn-primary {
+  padding: 13px 26px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+/* ------------------------- Spinner ------------------------- */
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gradient-slide {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+/* ------------------------ Responsive ------------------------ */
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 28px 16px 64px;
+  }
+
+  .dropzone {
+    padding: 30px 16px;
+  }
+}
+
+/* Respect users who prefer no motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
