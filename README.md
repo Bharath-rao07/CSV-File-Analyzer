@@ -1,4 +1,5 @@
 # CSV-File-Analyzer
+<<<<<<< HEAD
 ## AI Data Insights Assistant 🤖📊
 
 An AI-powered data analysis web application that allows users to upload CSV files, explore datasets, generate visualizations, and receive AI-generated insights and summaries.
@@ -184,3 +185,6 @@ Developed as a collaborative project.
 ---
 
 ⭐ If you find this project useful, consider giving it a star on GitHub!
+=======
+#it provodes summary of inserted file
+>>>>>>> origin/main
